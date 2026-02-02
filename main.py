@@ -1,11 +1,20 @@
-from models import Book
+"""
+Точка входа в приложение "Моя библиотека".
+"""
 
-book = Book(
-    title="1984",
-    authors=["Джордж Оруэлл"],
-    year=1949,
-    genres=["Антиутопия", "Классика"],
-    status="finished",
-)
+from library import Library
+from cli import CLI
 
-print(book.to_dict())
+
+def main():
+    """
+    Главная функция запуска приложения.
+    """
+    library = Library("books.json")
+
+    cli = CLI(library)
+    cli.run()
+
+
+if __name__ == "__main__":
+    main()
